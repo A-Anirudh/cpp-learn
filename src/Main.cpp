@@ -1,25 +1,44 @@
 #include <iostream>
 
-struct Entity{
-    int x,y;
+class Entity{
 
+public:
+    float X,Y;
 
-    Entity(){
-        std::cout << "Constructed Entity" << std::endl;
-    }
-
-    ~Entity(){
-        std::cout << "Object with values " << x << "and" << y << " has been deleted!" << std::endl;
-    }
-
-
-    void Print(){
-        std::cout << x << "," << y << std::endl;
+    void Move(float xa, float ya){
+        X += xa;
+        Y += ya;
     }
 };
 
+
+class Player : public Entity{
+public:
+    const char* Name;
+
+    Player(){
+        Name = "ANIRUDH";
+    }
+
+    void PrintName(){
+        std::cout << Name << std::endl;
+    }
+
+    ~Player(){
+        std::cout << "Name variable is destroyed!" << std::endl;
+    }
+};
+
+
 int main(){
-    Entity e;
-    e.Print();
-    
-} 
+
+    std::cout << sizeof(Entity) << std::endl;
+    std::cout << sizeof(Player) << std::endl;
+
+    Player p1;
+    p1.PrintName();
+    p1.X = 100.0f;
+    p1.Y = 200.0f;
+    p1.Move(20.0f,10.0f);
+
+}
