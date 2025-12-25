@@ -1,7 +1,25 @@
-#include "Log.h"
+#include <iostream>
+
+struct Entity{
+    int x,y;
+
+
+    Entity(){
+        std::cout << "Constructed Entity" << std::endl;
+    }
+
+    ~Entity(){
+        std::cout << "Object with values " << x << "and" << y << " has been deleted!" << std::endl;
+    }
+
+
+    void Print(){
+        std::cout << x << "," << y << std::endl;
+    }
+};
+
 int main(){
-    Log logger;
-    logger.setLevel(logger.logLevelError);
-    logger.Info("Hello world");
-    logger.Error("Failed to fetch data");
+    Entity e;
+    e.Print();
+    
 } 
