@@ -1,44 +1,34 @@
 #include <iostream>
+#include <string>
 
 class Entity{
-
 public:
-    float X,Y;
-
-    void Move(float xa, float ya){
-        X += xa;
-        Y += ya;
+    Entity(){
+        std::cout << "Created class Entity!" << std::endl;
     }
+    ~Entity(){
+        std::cout << "Created class Entity!" << std::endl;
+    }
+
 };
 
 
-class Player : public Entity{
+class ScopedPtr {
+private:
+    Entity* m_Ptr;
 public:
-    const char* Name;
-
-    Player(){
-        Name = "ANIRUDH";
+    ScopedPtr(Entity* ptr)
+        : m_Ptr(ptr){}
+    
+    ~ScopedPtr(){
+        delete m_Ptr;
     }
 
-    void PrintName(){
-        std::cout << Name << std::endl;
-    }
-
-    ~Player(){
-        std::cout << "Name variable is destroyed!" << std::endl;
-    }
 };
-
 
 int main(){
-
-    std::cout << sizeof(Entity) << std::endl;
-    std::cout << sizeof(Player) << std::endl;
-
-    Player p1;
-    p1.PrintName();
-    p1.X = 100.0f;
-    p1.Y = 200.0f;
-    p1.Move(20.0f,10.0f);
+    {
+        ScopedPtr e = new Entity();
+    }
 
 }
