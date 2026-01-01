@@ -2,33 +2,33 @@
 #include <string>
 
 class Entity{
+private:
+    std::string m_Name;
 public:
-    Entity(){
+    Entity()
+        : m_Name("Unknown")
+    {
+        std::cout << "Created class Entity!" << std::endl;
+    }
+    Entity(const std::string& name)
+        : m_Name(name)
+    {
         std::cout << "Created class Entity!" << std::endl;
     }
     ~Entity(){
-        std::cout << "Created class Entity!" << std::endl;
+        std::cout << "Deleted class Entity!" << std::endl;
     }
+
+    const std::string& GetName() const {return m_Name;}
 
 };
 
-
-class ScopedPtr {
-private:
-    Entity* m_Ptr;
-public:
-    ScopedPtr(Entity* ptr)
-        : m_Ptr(ptr){}
-    
-    ~ScopedPtr(){
-        delete m_Ptr;
-    }
-
-};
 
 int main(){
-    {
-        ScopedPtr e = new Entity();
-    }
+    Entity e0;
+    std::cout << e0.GetName() << std::endl;
+
+    Entity e1("Anirudh");
+    std::cout << e1.GetName() << std::endl;
 
 }
