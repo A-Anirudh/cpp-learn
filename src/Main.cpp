@@ -27,8 +27,19 @@ public:
 int main(){
     Entity e0;
     std::cout << e0.GetName() << std::endl;
+    Entity* e;
+
+    {
+        Entity* entity = new Entity("Ani");
+        e = entity;
+    }
+
+    std::cout << e << std::endl;
+
+    std::cout << e->GetName() << std::endl;
 
     Entity e1("Anirudh");
     std::cout << e1.GetName() << std::endl;
 
+    delete e;
 }
